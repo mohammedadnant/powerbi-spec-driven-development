@@ -26,3 +26,6 @@ Treat `SDD.md` as an unapproved template until project-specific requirements and
 Discover → specify → approve → plan → implement → validate → review → deploy → operate. Use stable REQ/KPI/VIS/TEST IDs, record affected artifacts and update the SDD/traceability with approved changes. See the skill for implementation and release gates.
 
 See the SDD and skill for official references.
+
+## Practice project
+Try the [Contoso Coffee Shop PBIP example](samples/contoso-coffee-shop/SDD.md). Its sample specification, synthetic fixture and local validation instructions are separate from the generic three-file framework. Treat Desktop validation as NOT RUN until actually performed.

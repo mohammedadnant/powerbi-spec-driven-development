@@ -1,0 +1,40 @@
+table DimDate
+	lineageTag: cccccccc-0000-0000-0000-000000000001
+
+	column Date
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000001
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: Short Date
+
+	column Month
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000002
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Quarter
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000003
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Year
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000004
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Dates = List.Dates(#date(2025, 1, 1), 90, #duration(1, 0, 0, 0)),
+				    Source = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Month = Table.AddColumn(Source, "Month", each Date.ToText([Date], [Format="yyyy-MM", Culture="en-US"]), type text),
+				    Quarter = Table.AddColumn(Month, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    Year = Table.AddColumn(Quarter, "Year", each Date.Year([Date]), Int64.Type),
+				    Typed = Table.TransformColumnTypes(Year, {{"Date", type datetime}})
+				in
+				    Typed

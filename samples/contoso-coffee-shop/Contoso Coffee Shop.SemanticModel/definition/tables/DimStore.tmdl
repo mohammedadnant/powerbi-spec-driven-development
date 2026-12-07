@@ -1,0 +1,35 @@
+table DimStore
+	lineageTag: cccccccc-0000-0000-0000-000000000002
+
+	column store_id
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000010
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column store_name
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000011
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column city
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000012
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000013
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	partition DimStore = m
+		mode: import
+		source =
+				let
+				    Source = #table({"store_id", "store_name", "city", "state"}, {{1, "Downtown", "Seattle", "WA"}, {2, "Riverside", "Portland", "OR"}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"store_id", Int64.Type}, {"store_name", type text}, {"city", type text}, {"state", type text}})
+				in
+				    Typed

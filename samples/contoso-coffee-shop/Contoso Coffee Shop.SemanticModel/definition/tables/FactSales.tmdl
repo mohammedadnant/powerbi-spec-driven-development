@@ -1,0 +1,49 @@
+table FactSales
+	lineageTag: cccccccc-0000-0000-0000-000000000004
+
+	column sale_id
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000030
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sale_id
+
+	column date_key
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000031
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: date_key
+		formatString: Short Date
+
+	column store_key
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000032
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: store_key
+
+	column product_key
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000033
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column quantity
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000034
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column revenue
+		lineageTag: aaaaaaaa-0000-0000-0000-000000000035
+		dataType: decimal
+		summarizeBy: sum
+		sourceColumn: revenue
+		formatString: $#,##0.00
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = #table({"sale_id", "date_key", "store_key", "product_key", "quantity", "revenue"}, {{1, #datetime(2025, 1, 5, 0, 0, 0), 1, 1, 2, 8}, {2, #datetime(2025, 1, 20, 0, 0, 0), 2, 2, 1, 5}, {3, #datetime(2025, 2, 3, 0, 0, 0), 1, 3, 3, 9}, {4, #datetime(2025, 2, 15, 0, 0, 0), 2, 2, 2, 10}, {5, #datetime(2025, 3, 1, 0, 0, 0), 1, 1, 4, 16}, {6, #datetime(2025, 3, 9, 0, 0, 0), 2, 3, 1, 3}, {7, #datetime(2025, 3, 19, 0, 0, 0), 1, 3, 2, 6}, {8, #datetime(2025, 3, 28, 0, 0, 0), 2, 2, 3, 15}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"sale_id", Int64.Type}, {"date_key", type datetime}, {"store_key", Int64.Type}, {"product_key", Int64.Type}, {"quantity", Int64.Type}, {"revenue", Currency.Type}})
+				in
+				    Typed

@@ -1,0 +1,35 @@
+table 'Contoso Measures'
+	lineageTag: cccccccc-0000-0000-0000-000000000005
+
+	measure 'Total Revenue' = ```
+		SUM(FactSales[revenue])
+		```
+		lineageTag: bbbbbbbb-0000-0000-0000-000000000001
+		formatString: $#,##0
+
+	measure 'Total Orders' = ```
+		COUNTROWS(FactSales)
+		```
+		lineageTag: bbbbbbbb-0000-0000-0000-000000000002
+		formatString: #,##0
+
+	measure 'Avg Order Value' = ```
+		DIVIDE([Total Revenue], [Total Orders], 0)
+		```
+		lineageTag: bbbbbbbb-0000-0000-0000-000000000003
+		formatString: $#,##0.00
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Contoso Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Placeholder"}, {{1}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Placeholder", Int64.Type}})
+				in
+				    Typed
